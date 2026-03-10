@@ -3,6 +3,7 @@
 LexApiRest es una API RESTful desarrollada con el framework Spring Boot. El proyecto está diseñado para interactuar con bases de datos relacionales y proporcionar servicios web robustos y escalables.
 
 ---
+**Recomendación para VS Code:** > Puedes gestionar este proyecto de forma eficiente usando el comando `Ctrl + Shift + P`, escribiendo **"Spring Initializr"** y seleccionando las opciones correspondientes para añadir dependencias o sincronizar el proyecto.
 
 ## 🚀 Tecnologías Utilizadas
 
@@ -29,18 +30,47 @@ Antes de comenzar, asegúrate de tener instalado lo siguiente:
 
 ## ⚙️ Configuración del Proyecto
 
-Para que la aplicación se conecte a tu base de datos, debes configurar el archivo `src/main/resources/application.properties` (o `.yml`):
+La aplicación utiliza Spring Boot para la configuración. Las configuraciones principales se definen en `src/main/resources/application.properties`, y las variables sensibles se almacenan en un archivo `.env` en la raíz del proyecto para mayor seguridad.
+
+### Archivo application.properties
 
 ```properties
-# Configuración de la base de datos PostgreSQL
-spring.datasource.url=jdbc:postgresql://localhost:5432/tu_base_de_datos
-spring.datasource.username=tu_usuario
-spring.datasource.password=tu_contraseña
+# Nombre de la aplicación
+spring.application.name=lexapirest
 
 # Configuración de JPA / Hibernate
 spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+
+# Puerto del servidor
+server.port=8080
+
+# Importar configuraciones opcionales desde .env
+spring.config.import=optional:file:.env[properties]
+
+# Configuración de la base de datos PostgreSQL (usando variables de entorno)
+spring.datasource.url=${SPRING_DATASOURCE_URL}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
 ```
+
+### Archivo .env
+
+Crea un archivo `.env` en la raíz del proyecto con las siguientes variables:
+
+```env
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/database
+SPRING_DATASOURCE_USERNAME=lex
+SPRING_DATASOURCE_PASSWORD=123456
+SPRING_DATASOURCE_DB=postgres
+```
+
+**Nota:** Asegúrate de que el archivo `.env` esté incluido en `.gitignore` para evitar exponer credenciales sensibles.
+
+### Interconexión entre archivos
+
+- **application.properties**: Define las configuraciones de Spring Boot. Utiliza `${VARIABLE}` para referenciar variables de entorno.
+- **.env**: Almacena las variables de entorno de forma local. Spring Boot las importa opcionalmente con `spring.config.import=optional:file:.env[properties]`.
+- **Ventajas**: Separa configuraciones sensibles del código, facilitando el despliegue en diferentes entornos (desarrollo, producción) sin modificar el código fuente.
 
 ---
 
